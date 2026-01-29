@@ -1,0 +1,39 @@
+# Simple web stack
+To begin, we look up what makes up a simple one-server web infrastructure with a LAMP stack.<br/>
+View the corresponding diagram [here](./simple_stack.jpeg).
+
+## Follow-up questions
+For this task, we were required to be able to explain the following points:
+* What is a server
+* What is the role of the domain name
+* What type of DNS record 'www' is in `www.foobar.com`
+* What is the role of the web server
+* What is the role of the application server
+* What is the role of the database
+* What is the server using to communicate with the computer of the user requesting the website
+
+And the issues with this infrastructure, such as:
+* SPOF
+* Downtime when maintenance is needed
+* Absence of scalability
+
+## Answers:
+A __server__ is a computer, physical or virtual, which provides services, resources, or data to other computers over a network. The other computers are 'clients' that send requests to the server with returns a response.<br/>
+
+The __domain name__ is a human-readable address that maps to the server's IP address. It is much easier to remember domain names than strings of numbers, especially in the case IPv6 addresses. In the case of our example, `www.foobar.com` is the domain name that maps to the `8.8.8.8` IP address.<br/>
+
+In the domain name `www.foobar.com`, 'www' is a __CNAME record__ (_Canonical name_). It serves as a subdomain to `foobar.com`, which is itself mapped to the server IP as seen above.<br/>
+
+The web server is used to __handle requests__: either by itself in the case of static content (HTML, CSS, images...), or by forwarding them to the application server in case of dynamic content, serving as a reverse proxy.<br/>
+
+The application server __executes the business logic__ found in the base code. This can require interacting with the database or sending back dynamic responses to the user after processing dynamic requests.<br/>
+
+The database is used to __store, manage, and retrieve data__ needed by the application. Data manipulation is done by querying the database via the application server.<br/>
+
+Communication between server and client is done using __HTTP__ (HyperText Transfer Protocol) over the Internet protocol suite, also known as __TCP/IP__.<br/>
+
+As for the SPOF issue, having only one server means that if anything happens to it (be it a hardware or software issue), the entire application/website will be unavailable.<br/>
+
+In case of maintenance, the server needs to restart to use the updated code base. When there is only one server, this means __shutting down the service__ (website or application) for some amount of time. With at least a second server, it would be possible to update one at a time, therefore not interrupting use of the application/website.<br/>
+
+Should the server get too many requests due to increased traffic, the __absence of load balancing__ makes the application unscalable. The more requests the server needs to process, the poorer its performance, up until demand outweighs its capacity and forces the server to completely shut down.

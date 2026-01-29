@@ -1,0 +1,32 @@
+# Distributed web infrastructure
+To avoid the issues that come with only having one server, we upgrade our infrastructure with a second server and a HAProxy load balancer.<br/>
+See corresponding diagram [here](./distributed.jpeg).
+
+## Follow-up questions
+For this task, we were required to be able to explain the following points:
+* Why we added the new elements
+* What distribution algorithm the load balancer is configured with and how it works
+* Is the load-balancer enabling an Active-Active or Active-Passive setup, explaining the difference between both
+* How a database Primary-Replica (Master-Slave) cluster works
+* What is the difference between the Primary node and the Replica node in regard to the application
+
+And the issues with this infrastructure, such as:
+* What SPOF exist in this model
+* Security issues (no firewall, no HTTPS)
+* Absence of monitoring
+
+## Answers:
+The __second server__ adds redundancy, ensuring continued service should the first server fail; the __load balancer__ distributes incoming traffic and requests between the servers, preventing overload; the __database replica__ acts as a back-up, providing recent data in case the primary database fails, and makes data more available as it can be read from two sources.<br/>
+
+Here the load balancer is configured with a __round robin__ distribution. Using a list of available servers, HAProxy sends the first request to the first server, second request to the second server, etc until the end of the list before going back to server 1. This way, both servers receive an equal amount of requests.<br/>
+
+The setup is __Active-Active__: both servers are up and running at the same time, and both are capable of handling requests. In the case of an Active-Passive setup, one server handles requests while the other remains on standby, only activating if the active server fails.<br/>
+
+In a Primary-Replica database cluster the Primary node, after handling a `write` operation, transfers a binary log to the Replica node containing the changes that were made to the data. Replica then applies these changes to itself, either synchronously (Primary waits for confirmation), asynchronously (no confirmation expected), or semi-synchronously (Primary waits for confirmation from one replica).<br/>
+Similarly to the Active-Passive setup, one node (Primary) handles all operations while the second node (Replica) is mostly idle, allowing read operations only.<br/>
+
+This time, the SPOF comes from __the load balancer__ itself: if it fails, then there is no redirection and the servers aren't reachable anymore. The Primary node of our __database__ is also a possible SPOF, as the replica doesn't have write permissions and would not be promoted to Primary unless configured with failure of Primary in mind. This could lead to a major flaw in the provided service, depending on what the application does and needs.<br/>
+
+Because there is no firewall nor https, all ports on the servers are open and the database port is exposed as well. This leaves the application __susceptible to attacks__ and to __leaking users' data__, as there is no encryption between client and server, leaving passwords and other credentials (such as tokens) in plaintext.<br/>
+
+The lack of monitoring means that we have __no way to detect__ and therefore __prevent issues__, such as poor performance on a server or bottlenecks (Primary node of our database handles all write operations). Due to this we would only be aware of bugs or crashes when they happen, at best, or when users signal them.

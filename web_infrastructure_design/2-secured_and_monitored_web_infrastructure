@@ -1,0 +1,32 @@
+# Secured and monitored web infrastructure
+Now that we've added a second server and a load balancer, we need to ensure everything is secure by adding firewalls. Monitoring has its importance too, as we saw in the answers to the questions from the previous task, so we'll be using Sumologic in our example to keep an eye on performances.<br/>
+See corresponding diagram [here](./secure_monitored.jpeg).
+
+## Follow-up questions
+For this task, we were required to be able to explain the following points:
+* Why we added the new elements
+* What are firewalls for
+* Why is the traffic served over HTTPS
+* What monitoring is used for
+* How the monitoring tool is collecting data
+* How can we monitor our web server QPS
+
+And the issues with this infrastructure, such as:
+* Terminating SSL at the load balancer level
+* Having only one MySQL server capable of accepting writes
+* Having servers with all the same components (database, web server and application server)
+
+## Answers:
+The __monitors__ allow us to see logs and metrics with which we can evaluate the performance of our servers and load balancer. Monitoring helps us find errors and troubleshoot more effectively, as well as plan capacity in case of traffic growth.<br/>The __firewalls__ ensure that only specified ports can access those same components, guarding the application against unauthorised access and some types of attacks.<br/>
+
+Traffic is served over HTTPS to add another layer of __security__, which is mandatory on the web today. It does so by encrypting data, using SSL certificates to authenticate websites, and ensures __data integrity__.<br/>
+
+In the case of Sumo Logic, agents are configured to __pull data from logs/sources__ like AWS, Azure, or any SaaS applications. This data is then encrypted (for secrecy and security), compressed (to save bandwidth), and saved to the Sumo Logic platform where it will be indexed, parsed, and analysed.<br/>
+
+QPS can be monitored using Nginx's __access logs__ (`/var/log/nginx/access.log`) and Sumo Logic's agents in conjunction. Another method would use Nginx's __stub status__ instead of the logs. Both check http requests made to the server based on specifics that can be configured like the interval at which the monitoring agent will poll an endpoint.<br/>
+
+With SSL terminating at the load balancer level, what happens internally (on our two LAMP-stack servers) __isn't encrypted__ which means all data and operations could be intercepted. Should an attacker bypass the firewall, our app has no level of security left. __End-to-end encryption is mandatory__ nowadays, especially regarding sensitive data protection for our users.<br/>
+
+Because only one database server has write permissions, if it fails a number of operations won't be possible anymore. Not only does it __threaten the functionality__ of our website/application, it also represents a __waste of resources__ as far as the Replica node is concerned.<br/>
+
+This waste is also one of the consequences of having all the same components in our servers. If this infrastructure is used for a website and doesn't use the database often, having twice the amount of space for it is useless. And if we need to upgrade any component, we have to upgrade all three, which creates more __waste__.<br/>This infrastructure isn't optimal on a __security__ front either: since our components aren't partitioned, gaining access to one of them opens the door to the other ones.<br/>An issue or failure on any component would also impact the entire application due to that same lack of isolation, making __debugging and maintenance__ harder (to restart the database, one would have to restart the entire server).<br/>
