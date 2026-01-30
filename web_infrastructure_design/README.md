@@ -3,13 +3,13 @@ In order to produce reliable, scalable web applications, we need to understand h
 
 ## General information
 __Number of tasks:__ 4<br/>
-__Completed:__ 3<br/>
+__Completed:__ 4<br/>
 __Passed:__ TBA<br/>
 
 ## Tasks overview
 #### 0. Simple web stack
 Design a one server web infrastructure that hosts a website reachable via `www.foobar.com`. The design starts with a user wanting to access the website.<br/>
-See file [0-simple_web_stack](./0-simple_web_stack) and its [accompanying diagram](./simple_stack.jpeg).
+See file [0-simple_web_stack](./0-simple_web_stack) and its [accompanying diagram](./simple_stack.png).
 
 #### 1. Distributed web infrastructure
 Design a three server web infrastructure that hosts the website `www.foobar.com`. This time, there will be two servers and a load balancer.<br/>

@@ -1,6 +1,6 @@
 # Simple web stack
 To begin, we look up what makes up a simple one-server web infrastructure with a LAMP stack.<br/>
-View the corresponding diagram [here](./simple_stack.jpeg).
+View the corresponding diagram [here](./simple_stack.png).
 
 ## Follow-up questions
 For this task, we were required to be able to explain the following points:
@@ -22,7 +22,7 @@ A __server__ is a computer, physical or virtual, which provides services, resour
 
 The __domain name__ is a human-readable address that maps to the server's IP address. It is much easier to remember domain names than strings of numbers, especially in the case IPv6 addresses. In the case of our example, `www.foobar.com` is the domain name that maps to the `8.8.8.8` IP address.<br/>
 
-In the domain name `www.foobar.com`, 'www' is a __CNAME record__ (_Canonical name_). It serves as a subdomain to `foobar.com`, which is itself mapped to the server IP as seen above.<br/>
+In the domain name `www.foobar.com`, 'www' is either a __CNAME record__ (_Canonical name_) that serves as a subdomain to `foobar.com`, which is itself mapped to the server IP as seen above; or an __A record__ which maps to the same IP address directly.<br/>
 
 The web server is used to __handle requests__: either by itself in the case of static content (HTML, CSS, images...), or by forwarding them to the application server in case of dynamic content, serving as a reverse proxy.<br/>
 

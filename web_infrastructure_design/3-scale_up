@@ -1,0 +1,6 @@
+# Scale up
+See corresponding diagram [here](./scale_up.jpg).<br/>
+
+This final infrastructure uses separation of concerns: if we need more resources in regards to the database only, we can do so without having to add App or Web server resources. This is true for every component.<br/>
+Every new server has a firewall that allows only requests/interactions from the component one level above it. There is also monitoring on every component, to detect and prevent issues.<br/>
+To avoid SPOF, there are two instances of each component.
